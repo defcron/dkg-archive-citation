@@ -15,3 +15,7 @@ Install the dependencies with `npm ci`. Configure a stdio MCP client to launch `
 Run `npm test` for the citation validation test. Set `DKG_AUTH_TOKEN` to the bearer token alone and, if needed, set `DKG_API_URL` to also run the integration test with a local DKG 10.1.3 node. The test seeds the synthetic citation, verifies MCP discovery and lookup, and checks that a missing record is reported. After restarting the test node, its embedded store could not retrieve the earlier assertion. Reseeding restored lookup. Retain your source citation separately when using this setup. The npm publication, demo, and registry pull request remain pending.
 
 Contact [Jeremy Carter](mailto:jeremy@jeremycarter.ca).
+
+## Sponsor maintenance
+
+Support maintenance of the archive citation integration through [GitHub Sponsors](https://github.com/sponsors/defcron).
