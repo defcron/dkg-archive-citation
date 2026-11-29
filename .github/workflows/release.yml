@@ -1,0 +1,39 @@
+name: Build and attest release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm audit --omit=dev
+      - name: Build release tarball
+        id: pack
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+          filename=$(npm pack --ignore-scripts --json | jq -er '.[0].filename')
+          echo "filename=$filename" >> "$GITHUB_OUTPUT"
+      - uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
+        with:
+          subject-path: ${{ steps.pack.outputs.filename }}
+      - name: Publish release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGE_FILE: ${{ steps.pack.outputs.filename }}
+        run: gh release create "$GITHUB_REF_NAME" "$PACKAGE_FILE" --verify-tag --title "$GITHUB_REF_NAME" --notes 'Local DKG Working Memory archive-citation prototype. See the README for integration use and restart findings.'

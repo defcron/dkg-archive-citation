@@ -1,0 +1,16 @@
+{
+  "name": "dkg-archive-citation",
+  "version": "0.1.0",
+  "description": "A local MCP lookup for exact archive citations stored in OriginTrail DKG Working Memory.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/defcron/dkg-archive-citation.git" },
+  "type": "module",
+  "bin": { "dkg-archive-citation": "./mcp-server.mjs" },
+  "files": ["archive-evidence.mjs", "mcp-server.mjs", "example.json"],
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test archive-evidence.test.mjs" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  }
+}
